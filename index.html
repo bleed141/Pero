@@ -5,67 +5,114 @@
     <title>Перо — Поэтический сборник</title>
     <style>
         :root {
-            --bg-body: #f6f4ef;
-            --bg-card: #ffffff;
-            --bg-sidebar: #efece6;
-            --text-main: #2c2a29;
-            --text-muted: #6e6a66;
-            --accent: #8c5a3c;
-            --accent-light: rgba(140, 90, 60, 0.12);
-            --border: #dfd9ce;
-            --shadow: 0 2px 12px rgba(0,0,0,0.05);
+            --bg-body: #f5efe6;
+            --bg-gradient: radial-gradient(circle at 15% 15%, #fbf7f0 0%, #efe6d8 100%);
+            --bg-card: rgba(255, 253, 249, 0.92);
+            --bg-glass: rgba(251, 247, 240, 0.85);
+            --bg-sidebar: rgba(244, 237, 226, 0.95);
+            --text-main: #2d241e;
+            --text-muted: #7a6b5f;
+            --accent: #9c5a3c;
+            --accent-2: #c2855a;
+            --accent-light: rgba(156, 90, 60, 0.11);
+            --border: rgba(156, 90, 60, 0.18);
+            --shadow: 0 10px 30px rgba(74, 48, 30, 0.07);
+            --card-glow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
         [data-theme="dark"] {
-            --bg-body: #141416;
-            --bg-card: #1d1d21;
-            --bg-sidebar: #18181b;
-            --text-main: #e4e4e7;
-            --text-muted: #9ca3af;
-            --accent: #d4a373;
-            --accent-light: rgba(212, 163, 115, 0.15);
-            --border: #2e2e34;
-            --shadow: 0 4px 16px rgba(0,0,0,0.3);
+            --bg-body: #131215;
+            --bg-gradient: radial-gradient(circle at 20% 10%, #1e1b22 0%, #111013 100%);
+            --bg-card: rgba(28, 26, 32, 0.92);
+            --bg-glass: rgba(24, 22, 28, 0.86);
+            --bg-sidebar: rgba(22, 20, 26, 0.96);
+            --text-main: #ede6dc;
+            --text-muted: #9e9389;
+            --accent: #dfa46d;
+            --accent-2: #b97d4b;
+            --accent-light: rgba(223, 164, 109, 0.14);
+            --border: rgba(223, 164, 109, 0.18);
+            --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+            --card-glow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
         body {
-            font-family: 'Georgia', 'Times New Roman', serif;
+            font-family: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
             background-color: var(--bg-body);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-main);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
-            transition: background-color 0.25s, color 0.25s;
+            transition: background 0.3s ease, color 0.3s ease;
         }
+
+        /* Subtle paper grain overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
         /* Top Header */
         .top-bar {
             position: sticky;
             top: 0;
             z-index: 30;
-            background: var(--bg-card);
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
-            padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+            padding: max(12px, env(safe-area-inset-top)) 18px 12px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            box-shadow: var(--shadow);
         }
         .header-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
         }
         .brand {
-            font-size: 1.25rem;
-            font-weight: bold;
+            font-size: 1.4rem;
+            font-weight: normal;
+            font-style: italic;
+            letter-spacing: 0.4px;
             color: var(--accent);
             display: flex;
             align-items: center;
             gap: 8px;
         }
+        .brand-feather {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
         .brand span.count {
             font-size: 0.85rem;
-            font-weight: normal;
+            font-style: normal;
             color: var(--text-muted);
+            background: var(--accent-light);
+            padding: 2px 9px;
+            border-radius: 20px;
             font-family: system-ui, -apple-system, sans-serif;
         }
         .top-actions {
@@ -73,116 +120,153 @@
             gap: 8px;
         }
         .icon-btn {
-            background: var(--bg-body);
+            background: var(--bg-card);
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.84rem;
             cursor: pointer;
             font-family: system-ui, -apple-system, sans-serif;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
-        .icon-btn:active { opacity: 0.7; }
+        .icon-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+        .icon-btn:active { transform: scale(0.97); }
+
         .search-wrap {
             position: relative;
+            max-width: 1120px;
             width: 100%;
+            margin: 0 auto;
         }
         .search-input {
             width: 100%;
-            padding: 9px 34px 9px 12px;
-            border-radius: 8px;
+            padding: 10px 38px 10px 16px;
+            border-radius: 24px;
             border: 1px solid var(--border);
-            background: var(--bg-body);
+            background: var(--bg-card);
             color: var(--text-main);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-family: system-ui, -apple-system, sans-serif;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
         }
-        .search-input:focus { outline: none; border-color: var(--accent); }
+        .search-input::placeholder { color: var(--text-muted); opacity: 0.8; }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
         .clear-search {
             position: absolute;
-            right: 10px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
-            background: none;
+            background: var(--accent-light);
             border: none;
-            color: var(--text-muted);
-            font-size: 1.1rem;
+            color: var(--accent);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.8rem;
             cursor: pointer;
             display: none;
+            align-items: center;
+            justify-content: center;
         }
 
         /* Layout */
         .workspace {
+            position: relative;
+            z-index: 2;
             display: flex;
             flex: 1;
-            max-width: 1100px;
+            max-width: 1120px;
             width: 100%;
             margin: 0 auto;
-            padding-bottom: calc(74px + env(safe-area-inset-bottom));
+            padding: 16px 16px calc(82px + env(safe-area-inset-bottom));
+            gap: 22px;
         }
 
         /* Sidebar / Drawer */
         .sidebar {
             width: 300px;
-            background: var(--bg-sidebar);
-            border-right: 1px solid var(--border);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
             display: flex;
             flex-direction: column;
-            height: calc(100vh - 105px);
+            height: calc(100vh - 135px);
             position: sticky;
-            top: 105px;
+            top: 115px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
         }
         .sidebar-filters {
-            padding: 10px 12px;
+            padding: 12px;
             border-bottom: 1px solid var(--border);
             display: flex;
-            gap: 6px;
+            gap: 8px;
+            background: var(--accent-light);
         }
         .filter-pill {
             flex: 1;
-            padding: 6px 8px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
+            padding: 7px 10px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            background: transparent;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.82rem;
+            font-weight: 500;
             cursor: pointer;
             font-family: system-ui, -apple-system, sans-serif;
             text-align: center;
+            transition: all 0.2s ease;
         }
+        .filter-pill:hover { color: var(--text-main); }
         .filter-pill.active {
             background: var(--accent);
             color: #fff;
-            border-color: var(--accent);
+            box-shadow: 0 3px 10px rgba(156, 90, 60, 0.25);
         }
         .toc-list {
             list-style: none;
             overflow-y: auto;
             flex: 1;
-            padding: 8px;
+            padding: 10px;
         }
         .toc-item {
-            padding: 9px 12px;
-            border-radius: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             color: var(--text-main);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
-            margin-bottom: 2px;
+            gap: 8px;
+            margin-bottom: 3px;
             font-family: system-ui, -apple-system, sans-serif;
+            transition: all 0.18s ease;
         }
-        .toc-item:hover { background: var(--accent-light); }
-        .toc-item.active {
+        .toc-item:hover {
             background: var(--accent-light);
+            transform: translateX(3px);
+        }
+        .toc-item.active {
+            background: linear-gradient(135deg, var(--accent-light), rgba(194, 133, 90, 0.18));
             color: var(--accent);
             font-weight: 600;
+            box-shadow: inset 3px 0 0 var(--accent);
         }
         .toc-title-wrap {
             overflow: hidden;
@@ -191,41 +275,70 @@
         }
         .toc-num {
             color: var(--text-muted);
-            font-size: 0.82rem;
-            margin-right: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            font-style: italic;
+            font-family: 'Georgia', serif;
         }
 
         /* Reader Area */
         .reader {
             flex: 1;
-            padding: 20px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .poem-card {
+            position: relative;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px 20px;
+            border-radius: 24px;
+            padding: 32px 28px 36px;
             width: 100%;
-            max-width: 680px;
-            box-shadow: var(--shadow);
+            max-width: 700px;
+            box-shadow: var(--shadow), var(--card-glow);
+            overflow: hidden;
+            animation: fadeSlide 0.28s ease;
+        }
+        /* Subtle decorative feather watermark in card corner */
+        .card-watermark {
+            position: absolute;
+            right: -14px;
+            bottom: -14px;
+            width: 130px;
+            height: 130px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1;
+            opacity: 0.06;
+            pointer-events: none;
+            transform: rotate(-12deg);
         }
         .poem-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 12px;
-            padding-bottom: 14px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid var(--border);
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px dashed var(--border);
             flex-wrap: wrap;
         }
+        .poem-title-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
         .poem-title {
-            font-size: 1.4rem;
+            font-size: 1.55rem;
+            font-weight: normal;
             line-height: 1.3;
             color: var(--text-main);
+            letter-spacing: 0.2px;
         }
         .card-actions {
             display: flex;
@@ -233,11 +346,12 @@
             flex-wrap: wrap;
         }
         .video-box {
-            margin-bottom: 20px;
-            border-radius: 10px;
+            margin-bottom: 24px;
+            border-radius: 16px;
             overflow: hidden;
             background: #000;
             border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
         }
         .video-responsive {
             position: relative;
@@ -252,7 +366,7 @@
         }
         .video-sub-bar {
             background: var(--bg-sidebar);
-            padding: 8px 12px;
+            padding: 9px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -279,34 +393,45 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.82;
-            transition: transform 0.25s, opacity 0.25s;
+            opacity: 0.84;
+            transition: transform 0.3s, opacity 0.3s;
         }
         .yt-preview-card:hover img {
-            opacity: 0.95;
+            opacity: 0.96;
             transform: scale(1.02);
         }
         .yt-play-badge {
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(204, 0, 0, 0.92);
+            background: rgba(185, 28, 28, 0.92);
             color: #fff;
             padding: 12px 22px;
-            border-radius: 12px;
+            border-radius: 30px;
             font-family: system-ui, -apple-system, sans-serif;
             font-weight: 600;
             font-size: 0.95rem;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.45);
         }
         .poem-body {
             white-space: pre-wrap;
-            font-size: 1.08rem;
-            line-height: 1.65;
+            font-size: 1.1rem;
+            line-height: 1.75;
             color: var(--text-main);
+            position: relative;
+            z-index: 2;
+        }
+        .poem-flourish {
+            margin-top: 28px;
+            text-align: center;
+            color: var(--accent);
+            opacity: 0.55;
+            font-size: 1.1rem;
+            letter-spacing: 6px;
+            user-select: none;
         }
 
         /* Bottom Mobile Nav */
@@ -314,12 +439,13 @@
             position: fixed;
             bottom: 0; left: 0; right: 0;
             z-index: 40;
-            background: var(--bg-card);
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: space-around;
-            padding: 8px 6px max(10px, env(safe-area-inset-bottom));
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            padding: 8px 8px max(10px, env(safe-area-inset-bottom));
         }
         .nav-btn {
             background: none;
@@ -332,18 +458,21 @@
             font-size: 0.75rem;
             font-family: system-ui, -apple-system, sans-serif;
             cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 8px;
+            padding: 5px 12px;
+            border-radius: 14px;
+            transition: background 0.2s, transform 0.15s;
         }
         .nav-btn span.ico { font-size: 1.2rem; }
-        .nav-btn:active { background: var(--accent-light); }
+        .nav-btn:hover { background: var(--accent-light); }
+        .nav-btn:active { transform: scale(0.94); }
 
         /* Modals & Drawer */
         .overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(18, 14, 11, 0.48);
+            backdrop-filter: blur(3px);
             z-index: 50;
         }
         .overlay.open { display: block; }
@@ -356,19 +485,27 @@
             max-width: 440px;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px;
+            border-radius: 22px;
+            padding: 24px;
             z-index: 60;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            box-shadow: 0 18px 44px rgba(0,0,0,0.28);
             font-family: system-ui, -apple-system, sans-serif;
+            max-height: 88vh;
+            overflow-y: auto;
         }
-        .modal.open { display: block; }
-        .modal h3 { margin-bottom: 14px; font-size: 1.1rem; }
+        .modal.open { display: block; animation: fadeSlide 0.22s ease; }
+        .modal h3 {
+            margin-bottom: 16px;
+            font-size: 1.15rem;
+            font-family: 'Georgia', serif;
+            font-weight: normal;
+            color: var(--accent);
+        }
         .modal-list { display: flex; flex-direction: column; gap: 10px; }
         .modal-btn {
             width: 100%;
-            padding: 11px 14px;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border-radius: 14px;
             border: 1px solid var(--border);
             background: var(--bg-body);
             color: var(--text-main);
@@ -378,39 +515,52 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            transition: all 0.18s ease;
+        }
+        .modal-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
         }
         .modal-btn.primary {
-            background: var(--accent);
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
             color: #fff;
-            border-color: var(--accent);
+            border: none;
             justify-content: center;
             font-weight: 600;
+            box-shadow: 0 4px 14px rgba(156, 90, 60, 0.3);
         }
+        .modal-btn.primary:hover { opacity: 0.94; }
         .field {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 8px;
+            padding: 11px 14px;
+            margin-bottom: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border);
             background: var(--bg-body);
             color: var(--text-main);
             font-size: 0.95rem;
             font-family: inherit;
         }
-        textarea.field { min-height: 140px; resize: vertical; }
+        .field:focus { outline: none; border-color: var(--accent); }
+        textarea.field { min-height: 150px; resize: vertical; font-family: 'Georgia', serif; line-height: 1.5; }
 
         @media (max-width: 768px) {
+            .workspace { padding: 12px 12px calc(78px + env(safe-area-inset-bottom)); }
+            .poem-card { padding: 24px 18px 28px; border-radius: 20px; }
+            .poem-title { font-size: 1.38rem; }
             .sidebar {
                 position: fixed;
                 top: 0; bottom: 0; left: 0;
                 width: 82%;
                 max-width: 320px;
                 height: 100vh;
+                border-radius: 0 24px 24px 0;
                 z-index: 55;
                 transform: translateX(-100%);
-                transition: transform 0.25s ease;
+                transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
                 padding-top: env(safe-area-inset-top);
                 padding-bottom: env(safe-area-inset-bottom);
+                background: var(--bg-sidebar);
             }
             .sidebar.open { transform: translateX(0); }
         }
@@ -420,15 +570,22 @@
 
 <header class="top-bar">
     <div class="header-row">
-        <div class="brand">🪶 Перо <span class="count" id="totalCount">(161)</span></div>
+        <div class="brand">
+            <svg class="brand-feather" viewBox="0 0 24 24">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                <line x1="16" y1="8" x2="2" y2="22"></line>
+                <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+            Перо <span class="count" id="totalCount">161</span>
+        </div>
         <div class="top-actions">
-            <button class="icon-btn" onclick="changeFontSize(-1)">A-</button>
-            <button class="icon-btn" onclick="changeFontSize(1)">A+</button>
-            <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+            <button class="icon-btn" onclick="changeFontSize(-1)" title="Уменьшить шрифт">A−</button>
+            <button class="icon-btn" onclick="changeFontSize(1)" title="Увеличить шрифт">A+</button>
+            <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
         </div>
     </div>
     <div class="search-wrap">
-        <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, тексту или номеру...">
+        <input type="text" id="searchInput" class="search-input" placeholder="Найти по названию, строке или номеру...">
         <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" style="display: none;">✕</button>
     </div>
 </header>
@@ -443,9 +600,16 @@
     </aside>
 
     <main class="reader" id="readerArea">
-        <div class="poem-card" id="poemCard">
+        <div class="poem-card" id="poemCard" style="">
+            <svg class="card-watermark" viewBox="0 0 24 24">
+                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                <line x1="16" y1="8" x2="2" y2="22"></line>
+                <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
             <div class="poem-top">
-                <h1 class="poem-title" id="poemTitle">Архангел</h1>
+                <div class="poem-title-block">
+                    <h1 class="poem-title" id="poemTitle">Безвовратно</h1>
+                </div>
                 <div class="card-actions">
                     <button class="icon-btn" onclick="openVideoModal()">🎬 Видео</button>
                     <button class="icon-btn" id="copyBtn" onclick="copyCurrentPoem()">📋 Копировать</button>
@@ -453,54 +617,41 @@
                 </div>
             </div>
             <div id="videoContainer"></div>
-            <div class="poem-body" id="poemBody" style="font-size: 1.08rem;">Я кажется хотел ей оказаться мужем
-В одно незабываемое лето
-Но ей я к сожалению не нужен
-И мне осталось лишь простить себя за это
+            <div class="poem-body" id="poemBody" style="font-size: 1.1rem;">Так пуст и прозрачен день без тебя
+Где губы твои, серебряным взрывом
+На самых задворках , вчерашнего дня
+Где кажеться я был самый счастливый.
 
-Принять себя таким, не нужным ей
-А это с каждым годом всё сложнее
-Я капитан разбитых кораблей
-Вишу на каждом, вздернутый на рее
+Где ожиданье,  нависая,  
+Темнело бронзовой стеной. 
+И моя нежность,  моя Майя 
+Его разрезала собой. 
 
-И будни шепчут мне свои заботы
-И формируют распорядок дня
-Но и во сне, и в парке, на работе
-Я слышу как качается петля.
-
-Бутон раст;кся выжигая пальцы
-Высаживаю новый на снегу
-И сразу начинаю с ним прощаться
-Я знаю что его не сберегу.
-
-За сорок лет я накопил потери
-Они как украшение на мне
-Я стал прозрачней, но не стал сильнее
-Скорблю о каждой на песчаном дне.
-
-Они все как расстрелянные дети
-Я как архангел, их целующий в глаза
-Я верил в них, я искреннен и светел
-Но мой приход предвестник их конца.</div>
+Я тут,  в ладони твоей сжатой 
+Я здесь, касаюсь твоих губ 
+Я утопаю.  Безвозвратно) 
+В сплетеньи солнечных минут.</div>
+            <div class="poem-flourish">❧ ❦ ❧</div>
         </div>
     </main>
 </div>
 
 <nav class="bottom-nav">
-    <button class="nav-btn" onclick="toggleDrawer()"><span class="ico">☰</span>Список</button>
+    <button class="nav-btn" onclick="toggleDrawer()"><span class="ico">📖</span>Список</button>
     <button class="nav-btn" onclick="prevPoem()"><span class="ico">←</span>Назад</button>
     <button class="nav-btn" onclick="randomPoem()"><span class="ico">🎲</span>Случайный</button>
     <button class="nav-btn" onclick="nextPoem()"><span class="ico">→</span>Вперёд</button>
-    <button class="nav-btn" onclick="openModal('moreModal')"><span class="ico">⚙️</span>Ещё</button>
+    <button class="nav-btn" onclick="openModal('moreModal')"><span class="ico">✨</span>Ещё</button>
 </nav>
 
 <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
 
 <!-- Меню "Ещё" -->
 <div class="modal" id="moreModal">
-    <h3>Управление сборником</h3>
+    <h3>Мастерская сборника</h3>
     <div class="modal-list">
         <button class="modal-btn" onclick="closeAllModals(); openModal('addModal')">✍️ Написать новый стих</button>
+        <button class="modal-btn" onclick="sortPoemsAlphabetically()">🔤 Сортировать по алфавиту</button>
         <button class="modal-btn" onclick="document.getElementById('txtInput').click()">📄 Загрузить .TXT файлы</button>
         <button class="modal-btn" onclick="document.getElementById('htmlImportInput').click()">📥 Перенести из старого HTML</button>
         <button class="modal-btn" onclick="document.getElementById('csvImportInput').click()">📊 Загрузить видео из CSV</button>
@@ -513,17 +664,17 @@
 
 <!-- Модалка добавления стиха -->
 <div class="modal" id="addModal">
-    <h3>Добавить стихотворение</h3>
+    <h3>Новое стихотворение</h3>
     <input type="text" id="newTitle" class="field" placeholder="Название">
     <input type="text" id="newVideo" class="field" placeholder="Ссылка на видео (необязательно)">
-    <textarea id="newText" class="field" placeholder="Текст стихотворения..."></textarea>
-    <button class="modal-btn primary" onclick="saveNewPoem()">Сохранить</button>
+    <textarea id="newText" class="field" placeholder="Строки стихотворения..."></textarea>
+    <button class="modal-btn primary" onclick="saveNewPoem()">Сохранить в сборник</button>
 </div>
 
 <!-- Модалка видео -->
 <div class="modal" id="videoModal">
     <h3>Видео к стихотворению</h3>
-    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:10px;">
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
         Поддерживаются YouTube, VK Видео и Rutube. Оставьте поле пустым, чтобы убрать видео.
     </p>
     <input type="text" id="editVideoUrl" class="field" placeholder="https://youtu.be/... или https://vk.com/video...">
@@ -534,21 +685,6 @@
   {
     "title": "3 октября",
     "text": "И только ветер\nХолодом дыша\nЩекочет душу\nОжиданьем чуда\nЗовет, играя,\nОсенью маня.\nЯ отзовусь,\nХотя играть не буду.\n\nВот новый день,\nВстречай его восход\nИ проживи\nС надеждою в себя\nА вечером\nКогда вот вот уйдет\nПрощайся с ним,\nПрощайся навсегда.\n\nОн будет лишь один\nДень третье октября\nВ твоей судьбе\nИ годе двадцать пятом\nВсе твое время\nТалая вода\nТечет во мглу\nПо кистям твоим сжатым.\n\nДа, будет еще много дней\nНо не во всех них\nК сожаленью будешь ты\nА он из тех\nЧто ты успел застать\nВ своем пути\nВ объятья пустоты.",
-    "video": ""
-  },
-  {
-    "title": "Bleed",
-    "text": "ыть может потом, когда слепые закаты\r\nОткроют глаза и перестанут мне врать\r\nКогда каждый рассвет попросит расплаты,\r\nМожет потом, но не сейчас ...\r\n\r\nВедь чувствовать солнце удавалось немногим,\r\nЧто мои выкрики его тёплым лучам ?\r\nВозвращались ко мне, отраженьем убогим\r\nНикто их не слышал, только я сам.\r\n\r\nМне страшно дышать этим воздухом чистым\r\nИ чувствовать в сердце гулкий звон тишины\r\nВидеть себя лишь в озлобленных лицах\r\nВ яростных выкриках гневной мольбы.\r\n\r\nВ зеркале лечь белым облаком праха\r\nПадение вечно если долго молчать\r\nБелые сумерки, одиночество страха\r\nЛезвие, всхлип, ледяная кровать.\r\n\r\nПоиски веры в себя - бесконечность,\r\nЖизнь не собой слишком скучная подлость,\r\nПамять, обманы и их быстротечность,\r\nОставляют со мной мою безисходность.\r\n\r\nЯ жду чьих-то слов, захлебнувшись своими,\r\nСпрятавшись в саван немой пустоты\r\nКровью и смехом изуродовав имя\r\nПоследней надежды, веры, любви.\r\n\r\nТянуться к ней, поверив в её ценность,\r\nТянутся, что б поближе подойти\r\nУвидев её глупость, чушь и бренность,\r\nСо хриплым стоном снова отползти.\r\n\r\nЛюби меня, люби мертвец,\r\nЯ твоя страсть и вознесусь чуть позже.\r\nТы не насильник - ты боец\r\nИ пусть ничто тебя не гложет.\r\n\r\nСпрятаться в мразь, изменяя себе\r\nВедь так надежней, дешевле и лучше\r\nОставив все мысли о своей же судьбе,\r\nТрупным червём в загнивающей луже.\r\n\r\nА ведь где-то восход целуется с небом,\r\nИ белые розы вместе с ним в унисон\r\nВплетаются в волосы рыжего цвета,\r\nНичуть не тревожа её сладкий сон.\r\n\r\nМягким теплом уснув на плече\r\nНаивной, доверчивой, податливой лаской\r\nТак сладко и нежно улыбаясь во сне\r\nНакрыв мой мирок своей яркой сказкой.\r\n\r\nВозьми мою ласку, возьми мою нежность,\r\nВозьми то что некому было отдать,\r\nВозьми моё сердце, возьми мою душу ...\r\nНо лезвие, всхлип, ледяная кровать ...",
-    "video": ""
-  },
-  {
-    "title": "Ilomilo",
-    "text": "Нет, нет не беспокойся.... Я уйду один....\r\nПо стонущим ступеням...Титановых пластин...\r\nА после придёт утро... И ты уйдёшь туда...\r\nГде лепестки белеют...Где талая вода.\r\n\r\nМой тихий нежный вечер....\r\nКривые крыши труб....\r\nУткнись в моё предплечье,\r\nВедь я уже твой труп.\r\n\r\nИ кажется, что сон, совсем, не твой\r\nИ кажется что мир, вокруг, чужой\r\nИ скользкие пластины... Танцуют возле ног...\r\nИ прошлое как глина... Сплетается в цветок...\r\n\r\n\r\nПрепарируй вечер... Умертвляй восход...\r\nЛюбишь, но не лечишь...Зашиваешь рот...\r\nВыходы закрыты...Надо ждать утра\r\nЛюбишь и калечишь... Пряная зола...\r\n\r\nПепел сновидений...Горячий бег минут...\r\nДрожь прикосновений... Пока нас не найдут....\r\nНо снова тает ветер.... Ты снова не придёшь...\r\nСнова тебя встречу... Снова, снова ложь...\r\n\r\n\r\nИ кажется, что сон, совсем, не твой\r\nИ кажется что мир, вокруг, чужой\r\nИ скользкие пластины... Танцуют возле ног...\r\nИ прошлое как глина... Сплетается в цветок...",
-    "video": ""
-  },
-  {
-    "title": "Litlle Nightmares",
-    "text": "Сыпятся ноты, оглушая подвал\r\nЗвуки наполнены, слиты и гулки!\r\nВ шаткую дверь за ударом удар\r\nШестая мелодия музыкальной шкатулки\r\n\r\nКрылья ворон и запах болота,\r\nВспыхнет охота на двух беглецов\r\nГостеприимно разинув ворота\r\nОскалив капканы сонных лесов.\r\n\r\nКак избирательно, тропками зла,\r\nПод пулями, в страхе, не помня себя\r\nВбежали в сарай, уронили на пол\r\nНащупали пальцами курок от ружья...\r\n\r\nЛинейкой по парте, шорох и скрип\r\nТопот короткий детских шагов\r\nЕщё один взмах, наотмашь разбив\r\nХрупкий фарфор детских голов.",
     "video": ""
   },
   {
@@ -567,13 +703,18 @@
     "video": "https://youtu.be/xrOtZMFqG9g"
   },
   {
+    "title": "Атриум",
+    "text": "Я утопаю в твоих тонких пальцах \r\nВнезапная нежность в конце рабочего дня \r\nНежные руки, губами касаться \r\nТерпкое счастье наполняет меня.",
+    "video": ""
+  },
+  {
     "title": "Бабочки",
     "text": "Разрезает мой стон неуместный\r\nВосходящую к небу зарю\r\nТы увидь, ты услышь мою песню\r\nЭто я, я живой, я пою.\r\n\r\nОчень нежно касаюсь губами\r\nНа виске твоём пряди волос\r\nУмываешься снова слезами\r\nЭто я их сегодня принёс\r\n\r\nГде то вязко разольются раскаты\r\nВ безутешной хляби ночной\r\nНо не плачь, уже больше не надо\r\nЭто я, я живой, я с тобой\r\n\r\nЛишь немного смущает прозрачность\r\nМоих пальцев на коже твоей\r\nНастороженный взгляд постояльцев\r\nИ настойчивый гул голубей.\r\n\r\nЯ не здесь. Я лежу на дороге.\r\nУтомленный в долгом пути\r\nДа, свидание вышло недолгим\r\nТы прости, но мне нужно идти.\r\n\r\nА над трупом в оплавляющем солнце\r\nТрепет бабочек, ликом святым\r\nВедь душа непременно вернётся\r\nПогрустить над телом своим.",
     "video": "https://youtu.be/7gECU3Vc-Hg"
   },
   {
-    "title": "Безвозвратно",
-    "text": "��� ���� � ��������� ���� ��� ����\r\n��� ���� ����, ���������� �������\r\n�� ����� ��������� , ���������� ���\r\n��� �������� � ��� ����� ����������.\r\n\r\n��� ��������,  �������,  \r\n������� ��������� ������. \r\n� ��� ��������,  ��� ���� \r\n��� ��������� �����. \r\n\r\n� ���,  � ������ ����� ������ \r\n� �����, ������� ����� ��� \r\n� ������.  ������������) \r\n� ��������� ��������� �����.",
+    "title": "Безвовратно",
+    "text": "Так пуст и прозрачен день без тебя\r\nГде губы твои, серебряным взрывом\r\nНа самых задворках , вчерашнего дня\r\nГде кажеться я был самый счастливый.\r\n\r\nГде ожиданье,  нависая,  \r\nТемнело бронзовой стеной. \r\nИ моя нежность,  моя Майя \r\nЕго разрезала собой. \r\n\r\nЯ тут,  в ладони твоей сжатой \r\nЯ здесь, касаюсь твоих губ \r\nЯ утопаю.  Безвозвратно) \r\nВ сплетеньи солнечных минут.",
     "video": ""
   },
   {
@@ -679,11 +820,6 @@
   {
     "title": "Буревестник",
     "text": "На склоне дня, в крови закатной\r\nЗаропщет небо, заурчит\r\nИ разжимая птицы-пальцы\r\nУдарит молнией в гранит\r\n\r\nИ бьется ветер, рвет курганы\r\nВвергая в трепет мощь земли\r\nСвятая ярость урагана\r\nС небес изволила сойти\r\n\r\nИ в жерновах моля живое\r\nВ тугую влажную крупу\r\nВ сухую степь прольется море\r\nБагровой влагой по песку\r\n\r\nА в центре у петли аркана\r\nЗастыл рыдающий утёс\r\nТам дремлет око урагана\r\nТам небо кровью напилось\r\n\r\nТам ласков, дождь, как грешниц слёзы\r\nЛожится, словно нежный шёлк\r\nИ на разломе старого утёса\r\nЗастывший в нетерпенье волк\r\n\r\nОн смотрит нервно, напряженно\r\nОн дышит схваткой, внемлет бой\r\nИ кровь вскипает возбужденно\r\nОн наслаждается собой!\r\n\r\nОн вестник бури, громоносец\r\nГде он, там будет и она\r\nГде он коснется собой тверди\r\nТам скоро вздыбится земля.\r\n\r\nОн скалит зубы, источая ярость\r\nИ упивается он всеми кто полёг\r\nИ чувствует как сердце его сжалось\r\nВ беснующийся вспененный комок.\r\n\r\nЗадравши морду, исступлённо воет\r\nВыплёвывая ненависть в луну\r\nОн умоляет ночь еще остаться\r\nОставить мир укутанным во тьму.\r\n\r\nНо утро все же наступает\r\nУтихла буря, плещется рассвет\r\nВолк равнодушно по степи шагает\r\nОглядывая тех кого уж нет.\r\n\r\nВокруг останки всех пожатых бурей\r\nЛежат осколки от разбитого села\r\nВосход смущен, но освещает хмуро\r\nВсех не дождавшихся рассветного тепла.\r\n\r\nИ волк оставив за спиной восход\r\nТрусит устало, рассекая степи ширь\r\nКак слепый старец ураган за ним идёт\r\nВедь волк надежный смерти поводырь",
-    "video": ""
-  },
-  {
-    "title": "в конце рабочего дня",
-    "text": "� ������ � ����� ������ ������� \r\n��������� �������� � ����� �������� ��� \r\n������ ����, ������ �������� \r\n������� ������� ��������� ����.",
     "video": ""
   },
   {
@@ -1052,13 +1188,13 @@
     "video": ""
   },
   {
-    "title": "Орбита",
-    "text": "Елеем льюсь,\r\nТак вязки губы\r\nИ за волной\r\nВсегда еще волна\r\nВо мне,\r\nМахровом жизнелюбе.\r\nЗвенит натянуто струна.\r\n\r\nТвоя струна- мелодия меня\r\nИ переливы нежные\r\nМой пульс\r\nКогда и где бы, ты бы ни была\r\nВсегда в глаза\r\nВсегда не отвернусь.\r\n\r\nНабрякшее весною-\r\nЯ ожиданье чуда,\r\nНо зная ноты все на пересчет\r\nЯ больше умолять не буду.\r\nИ пусть мой зов\r\nНа части меня рвет.\r\n\r\nБеги,\r\nПо пристани навстречу\r\nВзошедшей,\r\nВ мареве звезде\r\nЯ взглядом обнимаю плечи\r\nИ отпускаю свет в себе.\r\n\r\nВзлетай и рей!\r\nЯ восхищаюсь!\r\nВедь ты прекрасна, как всегда,\r\nА я покорно отдаляюсь,\r\nС орбиты\r\nВспыхнувшей тебя.",
+    "title": "Опаленные пальцы",
+    "text": "Посмотри на меня, опаленные пальцы\r\nЯ так ждал что твой шепот разрежет рассвет\r\nНо, увы, твои губы мечтают касаться\r\nИсключительно тех кого рядом нет.\r\n \r\nПриходи на рассвете, когда сердце утихнет\r\nИ усталой походкой мы пройдем вдоль дорог,\r\nПо которым ушла ты, громко хлопнув мне дверью\r\nА я остался послушать, как щелкнет замок.\r\n \r\nИ нет смысла в словах, и нет правды в надежде\r\nВсе ушедшее прах и осколки мертвы.\r\nЧто то екнуло,но... совсем не как прежде...\r\nИ неясно очищены мы или пусты.\r\n \r\nОтпускаю твои онемевшие пальцы\r\nТам заждались уже, тебе нужно идти,\r\nСнова будем навеки до завтра прощаться\r\nВновь друг другу шепча уходя уходи.",
     "video": ""
   },
   {
-    "title": "Опаленные пальцы",
-    "text": "Посмотри на меня, опаленные пальцы\r\nЯ так ждал что твой шепот разрежет рассвет\r\nНо, увы, твои губы мечтают касаться\r\nИсключительно тех кого рядом нет.\r\n \r\nПриходи на рассвете, когда сердце утихнет\r\nИ усталой походкой мы пройдем вдоль дорог,\r\nПо которым ушла ты, громко хлопнув мне дверью\r\nА я остался послушать, как щелкнет замок.\r\n \r\nИ нет смысла в словах, и нет правды в надежде\r\nВсе ушедшее прах и осколки мертвы.\r\nЧто то екнуло,но... совсем не как прежде...\r\nИ неясно очищены мы или пусты.\r\n \r\nОтпускаю твои онемевшие пальцы\r\nТам заждались уже, тебе нужно идти,\r\nСнова будем навеки до завтра прощаться\r\nВновь друг другу шепча уходя уходи.",
+    "title": "Орбита",
+    "text": "Елеем льюсь,\r\nТак вязки губы\r\nИ за волной\r\nВсегда еще волна\r\nВо мне,\r\nМахровом жизнелюбе.\r\nЗвенит натянуто струна.\r\n\r\nТвоя струна- мелодия меня\r\nИ переливы нежные\r\nМой пульс\r\nКогда и где бы, ты бы ни была\r\nВсегда в глаза\r\nВсегда не отвернусь.\r\n\r\nНабрякшее весною-\r\nЯ ожиданье чуда,\r\nНо зная ноты все на пересчет\r\nЯ больше умолять не буду.\r\nИ пусть мой зов\r\nНа части меня рвет.\r\n\r\nБеги,\r\nПо пристани навстречу\r\nВзошедшей,\r\nВ мареве звезде\r\nЯ взглядом обнимаю плечи\r\nИ отпускаю свет в себе.\r\n\r\nВзлетай и рей!\r\nЯ восхищаюсь!\r\nВедь ты прекрасна, как всегда,\r\nА я покорно отдаляюсь,\r\nС орбиты\r\nВспыхнувшей тебя.",
     "video": ""
   },
   {
@@ -1077,14 +1213,14 @@
     "video": "https://youtu.be/dnRn-aSq6aI"
   },
   {
-    "title": "Письмо Маше",
-    "text": "Что тебе в словах моих услышать\r\nЛиствы ли шелест в складках октября\r\nГде небо расправляя струны крылья\r\nНакрыло безмятежного меня\r\n\r\nОно смотрело дерзко и сурово\r\nВзревев органом перелётных птиц\r\nНад нами и над озером в Кусково\r\nИ чьи то тени пали с наших лиц\r\n\r\nИли кафе где вдруг сомкнулись пальцы\r\nНа твоей майке проступил мой приговор\r\nВ один клубок надежды двух скитальцев\r\nГубами выстрел в сердце и в упор\r\n\r\nРассыпаются тают мгновенья\r\nБьешься дрожью в моих твёрдых руках\r\nСвоей страстью душа все сомненья\r\nБурым криком оплетая свой страх\r\n\r\nЧто наш сон, будто лебедь двухглавый\r\nВздрогнув крыльями ляжет на дно\r\nНаших стонов гимн величавый\r\nНас двоих сливает в одно.",
-    "video": ""
-  },
-  {
     "title": "Письмо",
     "text": "Собираю письмо, чёрной вязью на плахе\r\nБурой кровью вожу, по ладони рукой\r\nПузырится под кожей, течёт по рубахе,\r\nВырывается за год, накопленный гной.\r\n\r\nЯ отрину себя, проглочу перероды\r\nВозрождаясь прозрачным, белым цветком\r\nРазбиваю о камни свои две колоды\r\nЧто бы вновь подавится твоим едким смешком.\r\n\r\nЯ, отвергнутый льдами, на вОлнах качаюсь\r\nГрубый боцман подцепит меня на багор\r\nСтоны чаек кружат, надо мной возвышаясь\r\nИ стекаются слитно в отпевающий хор",
     "video": "https://youtu.be/2nts6j4-hto"
+  },
+  {
+    "title": "Письмо Маше",
+    "text": "Что тебе в словах моих услышать\r\nЛиствы ли шелест в складках октября\r\nГде небо расправляя струны крылья\r\nНакрыло безмятежного меня\r\n\r\nОно смотрело дерзко и сурово\r\nВзревев органом перелётных птиц\r\nНад нами и над озером в Кусково\r\nИ чьи то тени пали с наших лиц\r\n\r\nИли кафе где вдруг сомкнулись пальцы\r\nНа твоей майке проступил мой приговор\r\nВ один клубок надежды двух скитальцев\r\nГубами выстрел в сердце и в упор\r\n\r\nРассыпаются тают мгновенья\r\nБьешься дрожью в моих твёрдых руках\r\nСвоей страстью душа все сомненья\r\nБурым криком оплетая свой страх\r\n\r\nЧто наш сон, будто лебедь двухглавый\r\nВздрогнув крыльями ляжет на дно\r\nНаших стонов гимн величавый\r\nНас двоих сливает в одно.",
+    "video": ""
   },
   {
     "title": "Пленница",
@@ -1168,7 +1304,7 @@
   },
   {
     "title": "Сердце замерло",
-    "text": "� ������ ������� � �������, \r\n� �� ��� ������. ������ �����,  \r\n�� ����� �����, � � �� �������. \r\n� ���� � ����� �� ������.\r\n\r\n� ������ � ����� ��� ������ \r\n����� ������ ����� � ������ ���� \r\n�� �� �����-��� ����� ����������, \r\n� ���� ����� ���� ����� �������.",
+    "text": "И сердце замерло в надежде, \r\nИ мы так близко. Каждый вздох,  \r\nТы будто вновь, и я не прежний. \r\nИ лишь с тобой не одинок.\r\n\r\nА иногда я слышу твоё сердце \r\nКогда губами вдруг я нахожу твои \r\nНо не спеша-нам нужно отогреться, \r\nИ лишь потом друг друга обрести.",
     "video": ""
   },
   {
@@ -1335,6 +1471,21 @@
     "title": "Янтарь",
     "text": "Я так зову тебя\r\nНадеждой и стихами .\r\nКак можешь ты не слышать,\r\nВедь я ещё весь твой .\r\nБрожу во тьме,\r\nБолотными огнями ,\r\nЯ так зову тебя ,\r\nПоследуй же за мной.\r\n\r\nЗдесь всё заполнено\r\nЗастывшим ожиданьем.\r\nВсё о тебе,\r\nВсё для тебя,\r\nДля нас с тобой.\r\nИ шаль квадратная\r\nЗабытая в прощанье\r\nИ полки в мебели\r\nС зовущий пустотой.\r\n\r\nНа памяти\r\nСледы твои пылают\r\nИ смех и слезы и слова,\r\nНичто из прошлого\r\nМеня не отпускает\r\nЯ грежу лишь о том\r\nЧто б ты пришла.\r\n\r\nРаскрасила\r\nМой мир собою.\r\nПодняв со дна\r\nВсе якоря\r\nНас новых\r\nСоберём с тобою\r\nВ былых осколках янтаря.",
     "video": ""
+  },
+  {
+    "title": "Bleed",
+    "text": "Быть может потом, когда слепые закаты\r\nОткроют глаза и перестанут мне врать\r\nКогда каждый рассвет попросит расплаты,\r\nМожет потом, но не сейчас ...\r\n\r\nВедь чувствовать солнце удавалось немногим,\r\nЧто мои выкрики его тёплым лучам ?\r\nВозвращались ко мне, отраженьем убогим\r\nНикто их не слышал, только я сам.\r\n\r\nМне страшно дышать этим воздухом чистым\r\nИ чувствовать в сердце гулкий звон тишины\r\nВидеть себя лишь в озлобленных лицах\r\nВ яростных выкриках гневной мольбы.\r\n\r\nВ зеркале лечь белым облаком праха\r\nПадение вечно если долго молчать\r\nБелые сумерки, одиночество страха\r\nЛезвие, всхлип, ледяная кровать.\r\n\r\nПоиски веры в себя - бесконечность,\r\nЖизнь не собой слишком скучная подлость,\r\nПамять, обманы и их быстротечность,\r\nОставляют со мной мою безисходность.\r\n\r\nЯ жду чьих-то слов, захлебнувшись своими,\r\nСпрятавшись в саван немой пустоты\r\nКровью и смехом изуродовав имя\r\nПоследней надежды, веры, любви.\r\n\r\nТянуться к ней, поверив в её ценность,\r\nТянутся, что б поближе подойти\r\nУвидев её глупость, чушь и бренность,\r\nСо хриплым стоном снова отползти.\r\n\r\nЛюби меня, люби мертвец,\r\nЯ твоя страсть и вознесусь чуть позже.\r\nТы не насильник - ты боец\r\nИ пусть ничто тебя не гложет.\r\n\r\nСпрятаться в мразь, изменяя себе\r\nВедь так надежней, дешевле и лучше\r\nОставив все мысли о своей же судьбе,\r\nТрупным червём в загнивающей луже.\r\n\r\nА ведь где-то восход целуется с небом,\r\nИ белые розы вместе с ним в унисон\r\nВплетаются в волосы рыжего цвета,\r\nНичуть не тревожа её сладкий сон.\r\n\r\nМягким теплом уснув на плече\r\nНаивной, доверчивой, податливой лаской\r\nТак сладко и нежно улыбаясь во сне\r\nНакрыв мой мирок своей яркой сказкой.\r\n\r\nВозьми мою ласку, возьми мою нежность,\r\nВозьми то что некому было отдать,\r\nВозьми моё сердце, возьми мою душу ...\r\nНо лезвие, всхлип, ледяная кровать ...",
+    "video": ""
+  },
+  {
+    "title": "Ilomilo",
+    "text": "Нет, нет не беспокойся.... Я уйду один....\r\nПо стонущим ступеням...Титановых пластин...\r\nА после придёт утро... И ты уйдёшь туда...\r\nГде лепестки белеют...Где талая вода.\r\n\r\nМой тихий нежный вечер....\r\nКривые крыши труб....\r\nУткнись в моё предплечье,\r\nВедь я уже твой труп.\r\n\r\nИ кажется, что сон, совсем, не твой\r\nИ кажется что мир, вокруг, чужой\r\nИ скользкие пластины... Танцуют возле ног...\r\nИ прошлое как глина... Сплетается в цветок...\r\n\r\n\r\nПрепарируй вечер... Умертвляй восход...\r\nЛюбишь, но не лечишь...Зашиваешь рот...\r\nВыходы закрыты...Надо ждать утра\r\nЛюбишь и калечишь... Пряная зола...\r\n\r\nПепел сновидений...Горячий бег минут...\r\nДрожь прикосновений... Пока нас не найдут....\r\nНо снова тает ветер.... Ты снова не придёшь...\r\nСнова тебя встречу... Снова, снова ложь...\r\n\r\n\r\nИ кажется, что сон, совсем, не твой\r\nИ кажется что мир, вокруг, чужой\r\nИ скользкие пластины... Танцуют возле ног...\r\nИ прошлое как глина... Сплетается в цветок...",
+    "video": ""
+  },
+  {
+    "title": "Litlle Nightmares",
+    "text": "Сыпятся ноты, оглушая подвал\r\nЗвуки наполнены, слиты и гулки!\r\nВ шаткую дверь за ударом удар\r\nШестая мелодия музыкальной шкатулки\r\n\r\nКрылья ворон и запах болота,\r\nВспыхнет охота на двух беглецов\r\nГостеприимно разинув ворота\r\nОскалив капканы сонных лесов.\r\n\r\nКак избирательно, тропками зла,\r\nПод пулями, в страхе, не помня себя\r\nВбежали в сарай, уронили на пол\r\nНащупали пальцами курок от ружья...\r\n\r\nЛинейкой по парте, шорох и скрип\r\nТопот короткий детских шагов\r\nЕщё один взмах, наотмашь разбив\r\nХрупкий фарфор детских голов.",
+    "video": ""
   }
 ]</script>
 
@@ -1344,7 +1495,7 @@
     let filteredIndices = [];
     let currentIndex = 0;
     let currentFilter = 'all';
-    let fontSize = 1.08;
+    let fontSize = 1.1;
 
     function init() {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -1367,9 +1518,25 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));
     }
 
+    function sortPoemsArray(arr) {
+        return arr.sort((a, b) => a.title.localeCompare(b.title, 'ru', { numeric: true, sensitivity: 'base' }));
+    }
+
+    function sortPoemsAlphabetically() {
+        const activePoem = poems[currentIndex];
+        sortPoemsArray(poems);
+        saveToStorage();
+        if (activePoem) {
+            const newIdx = poems.indexOf(activePoem);
+            if (newIdx !== -1) currentIndex = newIdx;
+        }
+        applyFilters();
+        closeAllModals();
+    }
+
     function applyFilters() {
         const query = document.getElementById('searchInput').value.trim().toLowerCase();
-        document.getElementById('clearSearchBtn').style.display = query ? 'block' : 'none';
+        document.getElementById('clearSearchBtn').style.display = query ? 'flex' : 'none';
 
         filteredIndices = [];
         const numQuery = /^\d+$/.test(query) ? parseInt(query, 10) : null;
@@ -1385,7 +1552,7 @@
             filteredIndices.push(idx);
         });
 
-        document.getElementById('totalCount').textContent = `(${poems.length})`;
+        document.getElementById('totalCount').textContent = `${poems.length}`;
         renderToc();
 
         if (filteredIndices.length > 0) {
@@ -1434,7 +1601,6 @@
         const cleanUrl = url.trim();
         const isLocalFile = window.location.protocol === 'file:';
 
-        // YouTube (youtu.be/ID or youtube.com/watch?v=ID)
         let ytMatch = cleanUrl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([a-zA-Z0-9_-]{11})/);
         if (ytMatch) {
             const vid = ytMatch[1];
@@ -1464,13 +1630,11 @@
             </div>`;
         }
 
-        // VK Video (vk.com/video-123_456 or vkvideo.ru/video-123_456)
         let vkMatch = cleanUrl.match(/(?:vk\.com|vkvideo\.ru)\/video(-?\d+)_(\d+)/);
         if (vkMatch) {
             return `<div class="video-box"><div class="video-responsive"><iframe src="https://vk.com/video_ext.php?oid=${vkMatch[1]}&id=${vkMatch[2]}&hd=2" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>`;
         }
 
-        // Rutube (rutube.ru/video/ID)
         let rtMatch = cleanUrl.match(/rutube\.ru\/video\/([a-zA-Z0-9]+)/);
         if (rtMatch) {
             return `<div class="video-box"><div class="video-responsive"><iframe src="https://rutube.ru/play/embed/${rtMatch[1]}" allowfullscreen></iframe></div></div>`;
@@ -1482,6 +1646,11 @@
     function renderPoem(idx) {
         const p = poems[idx];
         if (!p) return;
+        const card = document.getElementById('poemCard');
+        card.style.animation = 'none';
+        card.offsetHeight;
+        card.style.animation = null;
+
         document.getElementById('poemTitle').textContent = p.title;
         document.getElementById('videoContainer').innerHTML = buildEmbedHtml(p.video);
         const bodyEl = document.getElementById('poemBody');
@@ -1591,13 +1760,15 @@
         const video = sanitizeVideoUrl(document.getElementById('newVideo').value.trim());
         const text = document.getElementById('newText').value.trim();
         if (!title || !text) { alert('Введите название и текст'); return; }
-        poems.push({ title, text, video });
+        const added = { title, text, video };
+        poems.push(added);
+        sortPoemsArray(poems);
         saveToStorage();
         document.getElementById('newTitle').value = '';
         document.getElementById('newVideo').value = '';
         document.getElementById('newText').value = '';
         closeAllModals();
-        currentIndex = poems.length - 1;
+        currentIndex = poems.indexOf(added);
         applyFilters();
     }
 
@@ -1623,6 +1794,14 @@
         return url;
     }
 
+    function readTextAutoEncoding(buffer) {
+        let utf8 = new TextDecoder('utf-8').decode(buffer);
+        if (utf8.includes('\uFFFD')) {
+            return new TextDecoder('windows-1251').decode(buffer);
+        }
+        return utf8;
+    }
+
     function importTxtFiles(event) {
         const files = Array.from(event.target.files);
         if (!files.length) return;
@@ -1630,7 +1809,7 @@
         files.forEach(file => {
             const reader = new FileReader();
             reader.onload = e => {
-                let content = e.target.result.trim();
+                let content = readTextAutoEncoding(e.target.result).trim();
                 let title = file.name.replace(/\.txt$/i, '').trim();
                 const lines = content.split(/\r?\n/);
                 if (lines[0] && lines[0].startsWith('===') && lines[0].endsWith('===')) {
@@ -1643,13 +1822,14 @@
                 }
                 processed++;
                 if (processed === files.length) {
+                    sortPoemsArray(poems);
                     saveToStorage();
                     applyFilters();
                     closeAllModals();
-                    alert(`Добавлено стихотворений: ${files.length}`);
+                    alert(`Добавлено и отсортировано стихотворений: ${files.length}`);
                 }
             };
-            reader.readAsText(file, 'UTF-8');
+            reader.readAsArrayBuffer(file);
         });
         event.target.value = '';
     }
@@ -1685,12 +1865,13 @@
             }
 
             if (imported.length > 0) {
+                sortPoemsArray(imported);
                 poems = imported;
                 saveToStorage();
                 currentIndex = 0;
                 applyFilters();
                 closeAllModals();
-                alert(`Успешно перенесено стихотворений: ${imported.length}`);
+                alert(`Успешно перенесено и отсортировано: ${imported.length}`);
             } else {
                 alert('Не удалось найти стихи в выбранном файле.');
             }
